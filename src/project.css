@@ -1,0 +1,6 @@
+/* [신규] 교수님 common/style.css 위에 덧씌우는 프로젝트용 스타일 */
+body { background: #1d2330; }
+canvas { border-radius: 10px; }
+#status { width: min(960px, calc(100vw - 32px)); background: #11151d; }
+.help { margin-top: 10px; color: #cfd6e4; font-size: 14px; line-height: 1.7; }
+.help b { color: #ffd98a; }

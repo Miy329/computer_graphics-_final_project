@@ -1,0 +1,12 @@
+# 원작 캐릭터 참고 이미지 (저작권 때문에 저장소에 올리지 않음)
+tools/ref/
+
+# 음원 파일
+*.mp3
+*.wav
+*.m4a
+
+# 에디터와 운영체제가 만드는 파일
+.vscode/
+Thumbs.db
+desktop.ini
