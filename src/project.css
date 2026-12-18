@@ -1,4 +1,4 @@
-/* [신규] 교수님 common/style.css 위에 덧씌우는 프로젝트용 스타일 */
+/* 프로젝트 화면 스타일 */
 body { background: #1d2330; }
 canvas { border-radius: 10px; }
 #status { width: min(960px, calc(100vw - 32px)); background: #11151d; }

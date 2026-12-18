@@ -1,13 +1,10 @@
 'use strict';
 
-// ============================================================================
-// [신규] 행렬 보조 함수
-// common/matrix.js(교수님 제공, 수정 없음)에 없는 함수만 같은 형식으로 추가한다.
+// 행렬 보조 함수: common/matrix.js에 없는 함수를 같은 형식으로 추가
 //  - 모든 행렬은 matrix.js와 동일하게 column-major Float32Array(16)
 //  - rotationX / rotationZ : matrix.js의 rotationY와 같은 방식
-//  - scaling3              : 축별 크기가 다른 비균등 스케일 (HW1의 mat4.scale 역할)
+//  - scaling3              : 축별 크기가 다른 비균등 스케일
 //  - normalMatrix          : 비균등 스케일에서도 법선이 맞도록 (M^-1)^T 의 3x3
-// ============================================================================
 
 function rotationX(angle) {
   const c = Math.cos(angle);
@@ -48,8 +45,7 @@ function mul(...matrices) {
 }
 
 // 법선 변환 행렬: Model 행렬 왼쪽 위 3x3의 역행렬의 전치
-// 교수님 HW2 셰이더는 mat3(uModelMatrix)를 그대로 썼는데,
-// 캐릭터 부품은 (0.4, 0.35, 0.4)처럼 비균등 스케일을 쓰므로 법선이 틀어진다.
+// 비균등 스케일(예: 0.4, 0.35, 0.4)을 쓰면 mat3(uModelMatrix)로는 법선이 틀어진다.
 function normalMatrix(m) {
   const a00 = m[0], a01 = m[1], a02 = m[2];
   const a10 = m[4], a11 = m[5], a12 = m[6];
