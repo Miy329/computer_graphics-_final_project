@@ -4,33 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CG 텀프로젝트 - 먼작귀 바닷가</title>
-  <!-- [교수님 HW2 index.html 기반] 스타일시트 그대로 사용 + 프로젝트용 덧씌우기 -->
+  <!-- 기본 스타일 + 프로젝트용 스타일 -->
   <link rel="stylesheet" href="common/style.css" />
   <link rel="stylesheet" href="src/project.css" />
 </head>
 <body>
   <h1>먼작귀 3D 구현</h1>
-  <p>학번: 202446124 &nbsp; 이름: </p>
+  <p>학번: 202446124 &nbsp; 이름: 김민영</p>
   <div class="controls">
     <button id="followViewButton">따라가기 카메라</button>
-    <button id="faceViewButton">얼굴 정면 카메라</button>
+    <button id="faceViewButton">뒷모습 카메라</button>
     <button id="topViewButton">위에서 보기</button>
   </div>
   <canvas id="glCanvas" width="960" height="600"></canvas>
   <div id="status">초기화 중...</div>
   <div class="help">
-    <b>방향키 ↑ ↓ ← →</b> 앞 / 뒤 / 왼쪽 / 오른쪽으로 걷기 &nbsp;·&nbsp;
-    <b>Q / E</b> 카메라 회전 (태양 쪽을 보면 바다가 반짝여요) &nbsp;·&nbsp; <b>C</b> 카메라 전환 &nbsp;·&nbsp;
-    <b>1 / 2 / 3</b> 치이카와 / 하치와레 / 우사기 &nbsp;·&nbsp; <b>R</b> 처음 위치
+    <b>방향키 ↑ ↓ ← →</b> 앞 / 뒤 / 왼쪽 / 오른쪽으로 걷기 (뒷모습 카메라에서는 ← → 돌기, ↑ ↓ 앞뒤) &nbsp;·&nbsp;
+    <b>Q / E</b> 카메라 회전 (태양 쪽을 보면 바다가 반짝입니다) &nbsp;·&nbsp; <b>C</b> 카메라 전환 &nbsp;·&nbsp;
+    <b>1 / 2 / 3</b> 치이카와 / 하치와레 / 우사기 &nbsp;·&nbsp; <b>B</b> BV 충돌 시각화 &nbsp;·&nbsp; <b>R</b> 처음 위치
   </div>
 
-  <!-- 순서 중요: 행렬 → 도형 → 셰이더 → 캐릭터/맵 → 메인 -->
-  <script src="common/matrix.js"></script>      <!-- 교수님 제공 (수정 없음) -->
-  <script src="src/matrix_ext.js"></script>     <!-- 신규: rotationX/Z, 비균등 스케일, 법선행렬 -->
-  <script src="src/geometry.js"></script>       <!-- 본인 HW2 구 + HW1 큐브 + 신규 원뿔/격자평면 -->
-  <script src="src/shader.js"></script>         <!-- 본인 HW2 Task2 → Phong 확장 -->
-  <script src="src/character.js"></script>     <!-- 신규: 계층 구조 캐릭터 (HW1 방식) -->
-  <script src="src/ocean.js"></script>          <!-- 신규: 바닷가 판, 야자수, 배 -->
-  <script src="src/main.js"></script>           <!-- 교수님 app.js 기반 수정 -->
+  <!-- 순서 중요: 행렬 -> 도형 -> 셰이더 -> 캐릭터/맵 -> 메인 -->
+  <script src="common/matrix.js"></script>     <!-- 기본 행렬 함수 -->
+  <script src="src/matrix_ext.js"></script>    <!-- rotationX/Z, 비균등 스케일, 법선 행렬 -->
+  <script src="src/geometry.js"></script>    <!-- 구, 정육면체, 원뿔, 평면, 원기둥 -->
+  <script src="src/shader.js"></script>      <!-- Phong 셰이더 -->
+  <script src="src/character.js"></script>    <!-- 계층 구조 캐릭터 -->
+  <script src="src/ocean.js"></script>       <!-- 바닷가 맵과 객체 -->
+  <script src="src/collision.js"></script>    <!-- 객체별 BV 충돌 -->
+  <script src="src/main.js"></script>      <!-- 초기화, 입력, 카메라, 그리기 -->
 </body>
 </html>
