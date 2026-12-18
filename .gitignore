@@ -10,3 +10,6 @@ tools/ref/
 .vscode/
 Thumbs.db
 desktop.ini
+
+# IntelliJ 설정 파일
+.idea/
